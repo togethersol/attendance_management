@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/clockout",
+      "schedule": "55 23 * * *"
+    },
+    {
+      "path": "/api/cron/leave-accrual",
+      "schedule": "0 0 1 * *"
+    }
+  ]
+}
