@@ -5,7 +5,7 @@ import type { Task, Profile, TaskStatus, TaskPriority } from '@/types'
 
 const COLUMNS: { status: TaskStatus; label: string }[] = [
   { status: 'todo', label: 'To Do' },
-  { status: 'in_progress', label: 'In Progress' },
+  { status: 'inprogress', label: 'In Progress' },
   { status: 'review', label: 'In Review' },
   { status: 'done', label: 'Done' },
 ]
@@ -18,8 +18,8 @@ const PRIORITY_BADGE: Record<TaskPriority, string> = {
 }
 
 const NEXT_STATUS: Partial<Record<TaskStatus, TaskStatus>> = {
-  todo: 'in_progress',
-  in_progress: 'review',
+  todo: 'inprogress',
+  inprogress: 'review',
   review: 'done',
 }
 

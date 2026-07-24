@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/client'
 import { today } from '@/lib/utils'
 import type { LeaveRequest, Profile, LeaveType } from '@/types'
 
-const LEAVE_TYPES: LeaveType[] = ['Casual Leave', 'Sick Leave', 'Earned Leave', 'Maternity Leave', 'Paternity Leave', 'Compensatory Off']
+const LEAVE_TYPES: LeaveType[] = ['Annual Leave', 'Paid Leave', 'Unpaid Leave', 'Sick Leave', 'Personal Leave']
 
 function StatusBadge({ status }: { status: string }) {
   const cls = status === 'approved' ? 'badge-present' : status === 'rejected' ? 'badge-absent' : 'badge-late'
