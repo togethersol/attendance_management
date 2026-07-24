@@ -161,9 +161,9 @@ CREATE TRIGGER trg_tasks_upd       BEFORE UPDATE ON tasks          FOR EACH ROW 
 -- TRIGGER — auto-create profile on auth.users INSERT
 -- ============================================================
 CREATE OR REPLACE FUNCTION handle_new_user()
-RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER AS $$
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 BEGIN
-  INSERT INTO profiles (id, email, name, role, department, phone, status, leave_balance)
+  INSERT INTO public.profiles (id, email, name, role, department, phone, status, leave_balance)
   VALUES (
     NEW.id, NEW.email,
     COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email,'@',1)),
@@ -347,3 +347,17 @@ BEGIN
   RETURN cnt;
 END;
 $$;
+
+-- ============================================================
+-- GRANTS — expose tables to the Supabase API roles.
+-- The Dashboard SQL editor applies these automatically; a raw
+-- connection (prisma db execute / psql) does not, so include them
+-- explicitly. RLS policies above are the actual access gate.
+-- ============================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;
